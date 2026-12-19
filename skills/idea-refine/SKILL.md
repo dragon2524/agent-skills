@@ -18,8 +18,10 @@ Refines raw ideas into sharp, actionable concepts worth building through structu
 This skill is primarily an interactive dialogue. Invoke it with an idea, and the agent will guide you through the process.
 
 ```bash
-# Optional: Initialize the ideas directory
-bash /mnt/skills/user/idea-refine/scripts/idea-refine.sh
+# Optional: Initialize the ideas directory in the current project.
+# Run from the repository root, or from anywhere under a plugin install
+# (${CLAUDE_PLUGIN_ROOT} points at the plugin directory there).
+bash "${CLAUDE_PLUGIN_ROOT:-.}/skills/idea-refine/scripts/idea-refine.sh"
 ```
 
 **Trigger Phrases:**

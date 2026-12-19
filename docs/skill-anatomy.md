@@ -33,9 +33,14 @@ description: Guides agents through [task/workflow]. Use when [specific trigger c
 
 **Why this matters:** Agents discover skills by reading descriptions. The description is injected into the system prompt, so it must tell the agent both what the skill provides and when to activate it. Do not summarize the workflow — if the description contains process steps, the agent may follow the summary instead of reading the full skill.
 
-### Standard Sections (Recommended Pattern)
+### Standard Sections (Required)
 
-The frontmatter contract above is required. The section layout below is a recommended pattern, not a rigid template: equivalent headings are acceptable when they serve the same purpose clearly.
+The frontmatter contract above is required, and so are the five
+validator-enforced headings below (`Overview`, `When to Use`,
+`Common Rationalizations`, `Red Flags`, `Verification`). `scripts/validate-skills.js`
+(run in CI) rejects a skill that omits any of them; `using-agent-skills` and
+`idea-refine` are the only exempt entries, and each exemption is documented in
+the validator itself.
 
 ```markdown
 # Skill Title

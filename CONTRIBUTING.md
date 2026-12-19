@@ -25,7 +25,7 @@ Every new skill must have:
 - `SKILL.md` in the skill directory
 - YAML frontmatter with valid `name` and `description`
 
-New skills should generally follow the standard anatomy:
+New skills must follow the standard anatomy:
 
 - **Overview** — What this skill does and why it matters
 - **When to Use** — Triggering conditions
@@ -34,7 +34,12 @@ New skills should generally follow the standard anatomy:
 - **Red Flags** — Warning signs that the skill is being applied incorrectly
 - **Verification** — How to confirm the skill was applied correctly
 
-The frontmatter fields above are required. The section anatomy is a recommended pattern: equivalent headings such as `How It Works`, `Workflow`, or `Core Process` are fine when they preserve the same intent and keep the skill easy to follow.
+The frontmatter fields and the five headings above (`Overview`, `When to Use`,
+`Common Rationalizations`, `Red Flags`, `Verification`) are required;
+`node scripts/validate-skills.js` blocks a skill that omits one. The two
+exemptions (`using-agent-skills`, `idea-refine`) live in the validator's
+`SECTION_EXEMPT_SKILLS` allowlist, not in skill frontmatter — a skill cannot
+declare its own exemption.
 
 ### What Not to Do
 

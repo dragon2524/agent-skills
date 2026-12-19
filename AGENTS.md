@@ -88,22 +88,27 @@ See [agents/README.md](agents/README.md) for the decision matrix and [references
 ```
 skills/
   {skill-name}/           # kebab-case directory name
-    SKILL.md              # Required: skill definition
-    scripts/              # Required: executable scripts
+    SKILL.md              # Required: skill definition (the only required file)
+    scripts/              # Optional: runnable helpers the workflow calls
       {script-name}.sh    # Bash scripts (preferred)
-  {skill-name}.zip        # Required: packaged for distribution
+    supporting-file.md    # Optional: reference material loaded on demand
 ```
+
+Do not create an empty `scripts/` directory for a markdown-only skill — omit it
+entirely. `docs/skill-anatomy.md` is the canonical format reference.
 
 ### Naming Conventions
 
 - **Skill directory**: `kebab-case` (e.g. `web-quality`)
 - **SKILL.md**: Always uppercase, always this exact filename
-- **Scripts**: `kebab-case.sh` (e.g., `deploy.sh`, `fetch-logs.sh`)
-- **Zip file**: Must match directory name exactly: `{skill-name}.zip`
+- **Scripts**: `kebab-case.sh` (e.g., `deploy.sh`, `fetch-logs.sh`), executable
+- **Release archive** (optional): `{skill-name}.zip`, must match the directory
+  name exactly. Archives are produced only when cutting a release; they are not
+  committed to `skills/`.
 
 ### SKILL.md Format
 
-```markdown
+````markdown
 ---
 name: {skill-name}
 description: {One sentence describing what the skill does, followed by one or more "Use when" trigger conditions. Include trigger phrases like "Deploy my app" or "Check logs" when helpful.}
@@ -113,18 +118,38 @@ description: {One sentence describing what the skill does, followed by one or mo
 
 {Brief overview of what the skill does and why it matters.}
 
-## How It Works
+## Overview
+
+{One or two sentences on what the skill does and why it matters.}
+
+## When to Use
+
+{Triggering conditions, plus when NOT to use the skill.}
+
+## {Core Process / The Workflow / Steps}
 
 {Numbered list explaining the skill's workflow}
 
-Equivalent headings like `Workflow`, `Core Process`, or `When to Use` are fine when they communicate the same structure clearly.
+## Common Rationalizations
+
+| Rationalization | Reality |
+|---|---|
+| {Excuse an agent uses to skip a step} | {Why the excuse is wrong} |
+
+## Red Flags
+
+{Observable signs the skill is being violated.}
+
+## Verification
+
+{Checklist of exit criteria, each verifiable with evidence.}
 
 ## Usage (Optional)
 
 Include this section only if the skill ships runnable helpers under `scripts/`. Markdown-only skills can omit both the section and the directory entirely.
 
 ```bash
-bash /mnt/skills/user/{skill-name}/scripts/{script}.sh [args]
+bash scripts/{script}.sh [args]
 ```
 
 **Arguments:**
@@ -144,7 +169,7 @@ bash /mnt/skills/user/{skill-name}/scripts/{script}.sh [args]
 ## Troubleshooting
 
 {Common issues and solutions, especially network/permissions errors}
-```
+````
 
 ### Best Practices for Context Efficiency
 
@@ -163,11 +188,18 @@ Skills are loaded on-demand — only the skill name and description are loaded a
 - Write status messages to stderr: `echo "Message" >&2`
 - Write machine-readable output (JSON) to stdout
 - Include a cleanup trap for temp files
-- Reference the script path as `/mnt/skills/user/{skill-name}/scripts/{script}.sh`
+- Reference the script path relative to the skill directory, e.g.
+  `bash scripts/{script}.sh`; for paths shared by the plugin use
+  `${CLAUDE_PLUGIN_ROOT}/...` instead of an absolute install path
 
-### Creating the Zip Package
+### Release Packaging (Optional)
 
-After creating or updating a skill:
+Distribution in this repository goes through the `.claude-plugin/` manifests:
+`plugin.json` points at `./skills`, `./agents`, and `./.claude/commands`, so
+installing the plugin ships every skill without an archive step.
+
+If a release needs standalone archives, build them at release time — do not
+commit them:
 
 ```bash
 cd skills
