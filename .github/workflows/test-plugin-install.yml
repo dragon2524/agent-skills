@@ -20,6 +20,18 @@ jobs:
       - name: Validate all skills
         run: node scripts/validate-skills.js
 
+  test-hooks:
+    name: Test lifecycle hooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Session-start hook payload
+        run: bash hooks/session-start-test.sh
+
+      - name: simplify-ignore hook
+        run: bash hooks/simplify-ignore-test.sh
+
   validate:
     name: Validate plugin structure
     needs: validate-skills
